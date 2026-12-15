@@ -75,8 +75,7 @@ def parse_arguments():
         '--steps',
         type=str,
         default='all',
-        help='Comma-separated list of steps to run: stage,netcdf2zarr,cog2zarr,concat,zarr2cog,catalog (default: all). '
-             'A GeoTIFF granule is converted with cog2zarr when either netcdf2zarr or cog2zarr is listed'
+        help='Comma-separated list of steps to run: stage,netcdf2zarr,cog2zarr,concat,zarr2cog,catalog (default: all).'
     )
     
     # Note: transformers-path argument removed - using direct module imports
@@ -579,7 +578,7 @@ def main():
                 # which only reads NetCDF. Either to-Zarr step name enables the conversion, so job configs that
                 # list only netcdf2zarr in --steps still work. cog2zarr always writes time/latitude/longitude
                 # and one full-grid slice per granule.
-                if 'cog2zarr' in enabled_steps or 'netcdf2zarr' in enabled_steps:
+                if 'cog2zarr' in enabled_steps:
                     logger.info(f"GeoTIFF granule detected, converting with cog2zarr: {current_output}")
                     current_output = convert_geotiff_to_zarr_local(args, current_output)
                     args.time_coord, args.lat_coord, args.lon_coord = 'time', 'latitude', 'longitude'
